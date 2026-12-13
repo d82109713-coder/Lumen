@@ -7,7 +7,7 @@ import android.view.KeyEvent
  * [GameScreenService] hands it every Home and Guide key, and every key while the panel is open; true means the key is
  * taken (the game never sees it).
  *
- * - Game in front: Home twice or Guide once opens Lumen over the game and pauses it; Home held opens the quick panel
+ * - Game in front: Home twice opens Lumen over the game and pauses it; Home held or Guide once opens the quick panel
  *   over the running game; one short Home is the system's, sent once the double-press window has passed.
  * - A PC stream (Moonlight) in front: Home twice or Guide opens the quick panel over the stream instead. Moonlight drops
  *   the stream as soon as it leaves the front, so leaving it would end the game (user, 2026-12-07); the panel keeps the
