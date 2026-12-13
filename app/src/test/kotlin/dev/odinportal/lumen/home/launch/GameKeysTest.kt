@@ -337,11 +337,12 @@ class GameKeysTest {
     }
 
     @Test
-    fun guideWhileOpenGoesToLumen() {
+    fun guideWhileOpenClosesThePanelAndReturnsToTheGame() {
         openPanel()
         assertTrue(down(KeyEvent.KEYCODE_BUTTON_MODE))
         assertEquals(1, host.panel.closed)
-        assertEquals(listOf("panel", "lumen"), host.calls)
+        assertEquals(listOf("panel"), host.calls)
+        assertFalse(keys.panelOpen)
         assertTrue(up(KeyEvent.KEYCODE_BUTTON_MODE))
     }
 
