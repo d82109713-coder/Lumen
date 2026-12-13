@@ -199,8 +199,8 @@ internal class GameKeys(private val clock: () -> Long, private val host: Host) {
     }
 
     /**
-     * Which app is in front when the key comes decides: the game Lumen started (Home twice or Guide pauses it, Home held
-     * opens the panel), Lumen over the paused game (the next press goes back), or anything else (the key is the system's).
+     * Which app is in front when the key comes decides: the game Lumen started (Home twice pauses it, Home held or
+     * Guide opens the panel), Lumen over the paused game (the next press goes back), or anything else (the key is the system's).
      */
     private fun pauseKey(keyCode: Int, action: Int, repeatCount: Int): Boolean {
         if (action == KeyEvent.ACTION_UP) {
