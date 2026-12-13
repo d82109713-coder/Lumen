@@ -36,7 +36,7 @@ import java.time.ZoneId
  *
  * It also gives Lumen Selene's Guide button (D-1): while a game Lumen started is in front, Home twice opens Lumen over it
  * and pauses it ([GamePause]); one Home is the system's, sent once the double-press window has passed. The Guide button
- * (BUTTON_MODE) does the same in one press, as Selene's Guide does. While the game is paused, the next Home or Guide
+ * (BUTTON_MODE) opens the quick panel over the game in one press. While the game is paused, the next Home or Guide
  * press goes back to it. Home held opens the quick panel over the running game (ADR-0020), which takes the controller
  * until it closes. Every other key passes through untouched, and keys reach the service only while a game Lumen started
  * is open ([GameKeys] decides).
