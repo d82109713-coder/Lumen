@@ -13,8 +13,8 @@ import android.view.KeyEvent
  *   the stream as soon as it leaves the front, so leaving it would end the game (user, 2026-12-07); the panel keeps the
  *   stream up, and in it Guide only closes it.
  * - Lumen over the paused game: the next Home or Guide goes back to the game.
- * - Panel open: it takes every key but the system's own (volume, power, recents). B closes it, Home closes it, Guide
- *   goes to Lumen. A key that was already down when the panel opened keeps going to the game, its up included, so the
+ * - Panel open: it takes every key but the system's own (volume, power, recents). B, Home or Guide closes it. A key that
+ *   was already down when the panel opened keeps going to the game, its up included, so the
  *   game never sees a button stuck down.
  *
  * Main thread. Key codes, not [KeyEvent]s, so it runs in plain unit tests.
@@ -192,7 +192,7 @@ internal class GameKeys(private val clock: () -> Long, private val host: Host) {
         takenKeys += keyCode
         when (keyCode) {
             KeyEvent.KEYCODE_HOME -> open.close()
-            KeyEvent.KEYCODE_BUTTON_MODE -> if (host.isStream()) open.close() else goToLumen()
+            KeyEvent.KEYCODE_BUTTON_MODE -> open.close()
             else -> open.onKey(keyCode, action, 0)
         }
         return true
