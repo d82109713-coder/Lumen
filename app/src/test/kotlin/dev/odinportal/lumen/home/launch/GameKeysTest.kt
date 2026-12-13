@@ -233,6 +233,15 @@ class GameKeysTest {
     }
 
     @Test
+    fun guideOnAGameOpensQuickPanelInOnePressAndKeepsGameRunning() {
+        assertTrue(down(KeyEvent.KEYCODE_BUTTON_MODE))
+        assertEquals(listOf("panel"), host.calls)
+        assertTrue(keys.panelOpen)
+        assertFalse(host.paused)
+        assertTrue(up(KeyEvent.KEYCODE_BUTTON_MODE))
+    }
+
+    @Test
     fun homeTwiceStillOpensLumenAndGuideToo() {
         tap(KeyEvent.KEYCODE_HOME)
         advance(100)
