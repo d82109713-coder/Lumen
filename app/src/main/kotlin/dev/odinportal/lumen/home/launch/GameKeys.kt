@@ -241,8 +241,15 @@ internal class GameKeys(private val clock: () -> Long, private val host: Host) {
             }
             front != Front.GAME -> false
             keyCode == KeyEvent.KEYCODE_BUTTON_MODE -> {
-                pauseOrPanel()
-                true
+                // The controller's Guide / PS button is the in-game Home button: show the quick panel in one press.
+                // Keep the game running underneath; only fall back to Lumen if the accessibility overlay can't open.
+                if (host.swallowsSingleHome()) host.dismissHomeHint()
+                host.cancelSchedule()
+                home.reset()
+                if (host.openPanel()) true else {
+                    enterLumen()
+                    true
+                }
             }
             home.press(guarded = host.swallowsSingleHome()) == DoubleHomeDetector.Press.FIRST -> {
                 host.schedule(home.millisToNextCheck())
